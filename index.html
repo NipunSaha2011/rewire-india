@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReWire India: Recycle e-waste. Reuse hope.</title>
-<meta name="description" content="ReWire India collects e-waste in Mumbai, Delhi, Chennai and Noida, turns the parts into STEM kits, and teaches robotics, maths and physics to kids at NGOs.">
+<meta name="description" content="ReWire India collects e-waste in Mumbai, Delhi, Chennai and Noida, uses the money from recycling it to build STEM kits, and teaches robotics, maths and physics to kids at NGOs.">
 <meta property="og:title" content="ReWire India">
 <meta property="og:description" content="We turn old electronics into STEM kits, then teach kids how to use them.">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://nipunsaha2011.github.io/rewire-india/images/teaching-maths-platform.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script>try{var t=localStorage.getItem('rewire-lights');if(t)document.documentElement.dataset.lights=t}catch(e){}</script>
 </head>
 <body>
@@ -39,7 +39,7 @@
 <section class="hero" id="home">
   <div class="hero-copy">
     <h1>We turn old electronics into STEM kits.</h1>
-    <p>ReWire India collects e-waste, builds kits from the parts, and teaches kids at NGOs how to use them.</p>
+    <p>ReWire India collects e-waste and recycles it. The money pays for STEM kits, and we teach kids at NGOs how to use them.</p>
     <div class="actions">
       <a class="btn" href="#join">Give your e-waste</a>
       <a class="btn btn-line" href="#play">Play the wiring game</a>
@@ -61,8 +61,13 @@
   <div class="count-grid" id="count-grid"></div>
 </section>
 
+<section class="partners" id="partners">
+  <div class="partners-head"><h2>Our collaborators</h2><button class="btn btn-line" id="slide-toggle" type="button">Pause</button></div>
+  <div class="slider" id="slider" role="group" aria-label="Organisations we work with"></div>
+</section>
+
 <section class="work" id="work">
-  <h2>How a dead charger ends up in a classroom</h2>
+  <h2>How a dead charger becomes a robot kit</h2>
   <svg class="wire" id="wire" aria-hidden="true"><path class="wire-off"/><path class="wire-on"/></svg>
   <ol class="steps">
     <li class="step">
@@ -71,11 +76,15 @@
     </li>
     <li class="step">
       <figure><button class="photo" data-full="images/nipun-ewaste-box.jpg"><img src="images/nipun-ewaste-box.jpg" width="900" height="1350" loading="lazy" alt="Nipun sitting on the floor with his thumb up, next to an open box full of cables, chargers and switches."></button><figcaption>Nipun with one box of cables, chargers and switches.</figcaption></figure>
-      <div class="step-text"><i class="pin"></i><h3>We sort it</h3><p>Devices that still work go to NGOs that can use them. The rest gets taken apart for its pieces.</p></div>
+      <div class="step-text"><i class="pin"></i><h3>We sort it</h3><p>Devices that still work go to NGOs that can use them. Everything else gets recycled.</p></div>
     </li>
     <li class="step">
+      <figure class="machine" id="machine"></figure>
+      <div class="step-text"><i class="pin"></i><h3>Recycling pays for the kits</h3><p>We sell the e-waste for recycling and use that money to buy parts for STEM kits. Donations help pay for them too.</p><p class="small">Send something through the machine to see how it works.</p></div>
+    </li>
+    <li class="step step-kit">
       <figure class="kit" id="kit"></figure>
-      <div class="step-text"><i class="pin"></i><h3>We build kits</h3><p>Useful parts go into STEM kits for kids at NGOs. Tap the parts in the box to switch them on.</p></div>
+      <div class="step-text"><i class="pin"></i><h3>We build kits</h3><p>Each kit is a box of robotics parts for kids at NGOs. Tap a part to look closer.</p></div>
     </li>
     <li class="step">
       <figure><button class="photo" data-full="images/teaching-maths-platform.jpg"><img src="images/teaching-maths-platform.jpg" width="1280" height="853" loading="lazy" alt="Nipun leaning over to show a student a geometry lesson on a laptop. The student is seen from behind."></button><figcaption>Working through a geometry lesson on a maths platform.</figcaption></figure>
@@ -90,7 +99,7 @@
     <h2>Nipun Saha started ReWire</h2>
     <p>He's an IBDP student at Dhirubhai Ambani International School in Mumbai.</p>
     <blockquote>“On a mission to save the environment by giving e-waste a second life and empowering the next generation with technology.”</blockquote>
-    <p>India generated almost 14 lakh tonnes of e-waste in 2024-25, according to the <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2155124" target="_blank" rel="noopener">environment ministry</a>. We collect what we can, pass on the devices that still work, and build kits from the rest.</p>
+    <p>India generated almost 14 lakh tonnes of e-waste in 2024-25, according to the <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2155124" target="_blank" rel="noopener">environment ministry</a>. We collect what we can, pass on the devices that still work, and recycle the rest to pay for STEM kits.</p>
   </div>
 </section>
 
@@ -192,11 +201,12 @@
 
 <dialog id="lightbox"><button type="button" class="btn" id="lb-close">Close</button><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
 
-<script src="js/content.js"></script>
-<script src="js/logo.js"></script>
-<script src="js/main.js"></script>
-<script src="js/circuit.js"></script>
+<script src="js/content.js?v=2"></script>
+<script src="js/logo.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+<script src="js/extras.js?v=2"></script>
+<script src="js/circuit.js?v=2"></script>
 <script src="vendor/three.min.js" defer></script>
-<script src="js/laptop.js" defer></script>
+<script src="js/laptop.js?v=2" defer></script>
 </body>
 </html>

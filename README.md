@@ -6,11 +6,12 @@ Plain HTML, CSS and JavaScript. Nothing to install and nothing to build.
 Open `index.html` in a browser. In VS Code you can also use the Live Server extension, which reloads the page every time you save.
 
 ## Where things are
-- `js/content.js`: email, phone, LinkedIn, form settings, numbers, cities, Aseema photos, volunteer quote. **Edit this one first.**
+- `js/content.js`: email, phone, LinkedIn, form settings, numbers, cities, collaborators, Aseema photos, volunteer quote. **Edit this one first.**
 - `index.html`: all the other text.
 - `css/style.css`: colours and layout. The main colours are at the top.
 - `js/laptop.js`: the 3D laptop.
 - `js/circuit.js`: the wiring game and LED lab.
+- `js/extras.js`: sliding logos, recycling machine, kit photo.
 - `js/main.js`: city map, form, photos, lights switch.
 
 ## Check the form once
