@@ -30,36 +30,14 @@
   const block = '<svg width="34" height="24" viewBox="0 0 34 24"><rect width="34" height="24" rx="3" fill="#5a9a2a"/><path d="M7 8h20M7 16h20" stroke="#fff" stroke-width="2.5" opacity=".6"/></svg>';
   const many = D.stats.kits > 150, box = '<svg width="' + (many ? 13 : 22) + '" height="' + (many ? 12 : 20) + '" viewBox="0 0 22 20"><path d="M1 6h20v13H1z" fill="#ffc928" stroke="#23292e" stroke-width="1.6"/><path d="M1 6l3-5h14l3 5M11 1v9" fill="none" stroke="#23292e" stroke-width="1.6"/></svg>';
   const person = '<svg width="26" height="34" viewBox="0 0 26 34"><circle cx="13" cy="8" r="7" fill="#e8402f"/><path d="M1 34V28a12 12 0 0 1 24 0v6z" fill="#e8402f"/></svg>';
+  const coin = '<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#ffc928" stroke="#23292e" stroke-width="1.6"/><path d="M8.5 7.5h9M8.5 11.200h9M9 7.500c7 0 7 7.400 0 7.400l6 5" fill="none" stroke="#23292e" stroke-width="1.900"/></svg>';
   const tally = (n, words, bits, note) => `<div class="tally"><p><b>${n}</b>${words}</p><div class="bits" aria-hidden="true">${bits}</div><p class="small">${note}</p></div>`;
   $('#count-grid').innerHTML =
     tally(D.stats.kits + '+', 'STEM kits given out', rep(D.stats.kits, box), 'One box for each of the first ' + D.stats.kits + '.') +
     tally(D.stats.kg + '+ kg', 'of e-waste recycled', rep(Math.floor(D.stats.kg / 10), block), 'One block for every 10 kg.') +
-    tally(D.stats.volunteers + '+', `volunteers in ${D.cities.length} cities`, rep(D.stats.volunteers, person), 'And more joining.');
+    tally(D.stats.volunteers + '+', `volunteers in ${D.cities.length} cities`, rep(D.stats.volunteers, person), 'And more joining.') +
+    tally('₹' + D.stats.raisedLakh + ' lakh+', 'raised in donations', rep(Math.floor(D.stats.raisedLakh * 10), coin), `One coin for every ₹10,000. That's over ₹${(D.stats.raisedLakh * 100000).toLocaleString('en-US')}.`);
   $$('.tally')[2].querySelector('.small').textContent = 'One figure for each of the first ' + D.stats.volunteers + '.';
-
-  /* ---------- the kit box ---------- */
-  const wire = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`;
-  $('#kit').innerHTML = `<svg viewBox="0 0 480 400" role="group" aria-label="A STEM kit with a fan, an LED and a speaker you can switch on">
-    <path d="M40 150 90 60h300l50 90z" fill="#d99f00"/><rect x="40" y="150" width="400" height="220" rx="6" fill="#ffc928"/>
-    <rect x="62" y="170" width="356" height="180" rx="4" fill="#23292e"/>
-    ${wire('M150 300c30 40 60 40 90 5', '#e8402f')}${wire('M262 305c30 35 60 30 84 0', '#7ab93d')}${wire('M85 325c20-10 30 10 60 5', '#5a9a2a')}
-    <g data-kit="fan" tabindex="0" role="button" aria-pressed="false" aria-label="Fan"><rect x="84" y="196" width="106" height="106" rx="12" fill="#e8eee5"/><circle cx="137" cy="249" r="45" fill="#9aa59f"/>
-      <g class="blades">${[0, 72, 144, 216, 288].map(a => `<path d="M137 249c-6-20 4-40 20-40 6 14-2 32-20 40z" fill="#23292e" transform="rotate(${a} 137 249)"/>`).join('')}<circle cx="137" cy="249" r="43" fill="none"/></g><circle cx="137" cy="249" r="10" fill="#fff"/></g>
-    <g data-kit="led" tabindex="0" role="button" aria-pressed="false" aria-label="LED"><circle class="glow" cx="248" cy="232" r="54" fill="#ff8a7d"/><path d="M226 262v-32a22 22 0 0 1 44 0v32z" fill="#e8402f"/><rect x="220" y="262" width="56" height="10" rx="3" fill="#b52a1c"/><path d="M238 272v40M258 272v32" stroke="#e8eee5" stroke-width="5"/></g>
-    <g data-kit="speaker" tabindex="0" role="button" aria-pressed="false" aria-label="Speaker"><circle cx="350" cy="249" r="50" fill="#e8eee5"/><circle cx="350" cy="249" r="38" fill="#55605a"/><circle cx="350" cy="249" r="15" fill="#e8eee5"/><g class="waves" fill="none" stroke="#ffc928" stroke-width="6" stroke-linecap="round"><path d="M322 186c18-10 38-10 56 0"/><path d="M394 222c8 18 8 36 0 54"/><path d="M306 222c-8 18-8 36 0 54"/></g></g>
-  </svg>`;
-  let audio;
-  const beep = () => { try {
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    [523, 659, 784].forEach((f, i) => { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .13;
-      o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .22);
-      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .25); });
-  } catch (e) {} };
-  $$('[data-kit]').forEach(g => {
-    const flip = () => { const on = g.classList.toggle('on'); g.setAttribute('aria-pressed', on); if (on && g.dataset.kit === 'speaker') beep(); };
-    g.onclick = flip;
-    g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
-  });
 
   /* ---------- the red wire that follows your scroll ---------- */
   const work = $('.work'), svg = $('#wire'), pathOff = $('.wire-off'), pathOn = $('.wire-on'), pins = $$('.pin');

@@ -9,13 +9,27 @@ window.REWIRE = {
   // These match the Gmail service and the "Contact Us" template in your dashboard.
   emailjs: { publicKey: "JVH849tM2PzpRPmb9", service: "service_qheq2db", template: "template_2nal40d" },
 
-  stats: { kg: 250, kits: 500, volunteers: 20 },
+  stats: { kg: 250, kits: 500, volunteers: 20, raisedLakh: 3.5 },
 
   cities: [
     { name: "Mumbai",  lat: 19.076, lon: 72.878 },
     { name: "Delhi",   lat: 28.614, lon: 77.209 },
     { name: "Chennai", lat: 13.083, lon: 80.270 },
     { name: "Noida",   lat: 28.535, lon: 77.391 }
+  ],
+
+  // The sliding logos. To add one, put it in /images/partners and add a line.
+  partners: [
+    { name: "edYouth Learning Foundation", logo: "images/partners/edyouth.png" },
+    { name: "Goonj", logo: "images/partners/goonj.png" },
+    { name: "Aseema", logo: "images/partners/aseema.png" },
+    { name: "Shikshantar", logo: "images/partners/shikshantar.png" },
+    { name: "Bhumi", logo: "images/partners/bhumi.png" },
+    { name: "Samskriya Foundation", logo: "images/partners/samskriya.png" },
+    { name: "Light of Life Trust", logo: "images/partners/lightoflife.png" },
+    { name: "Khushii", logo: "images/partners/khushii.png" },
+    { name: "Angel Xpress Foundation", logo: "images/partners/angelxpress.png" },
+    { name: "Ek Parivartan Foundation", logo: "images/partners/ekparivartan.png" }
   ],
 
   // To add a photo, put the file in /images and add a line here.
