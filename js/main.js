@@ -32,7 +32,7 @@
   const person = '<svg width="26" height="34" viewBox="0 0 26 34"><circle cx="13" cy="8" r="7" fill="#e8402f"/><path d="M1 34V28a12 12 0 0 1 24 0v6z" fill="#e8402f"/></svg>';
   const tally = (n, words, bits, note) => `<div class="tally"><p><b>${n}</b>${words}</p><div class="bits" aria-hidden="true">${bits}</div><p class="small">${note}</p></div>`;
   $('#count-grid').innerHTML =
-    tally(D.stats.kits, 'STEM kits given out', rep(D.stats.kits, box), 'One box for every kit.') +
+    tally(D.stats.kits + '+', 'STEM kits given out', rep(D.stats.kits, box), 'One box for each of the first ' + D.stats.kits + '.') +
     tally(D.stats.kg + '+ kg', 'of e-waste recycled', rep(Math.floor(D.stats.kg / 10), block), 'One block for every 10 kg.') +
     tally(D.stats.volunteers + '+', `volunteers in ${D.cities.length} cities`, rep(D.stats.volunteers, person), 'And more joining.');
   $$('.tally')[2].querySelector('.small').textContent = 'One figure for each of the first ' + D.stats.volunteers + '.';
