@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReWire India: Recycle e-waste. Reuse hope.</title>
+<meta name="description" content="ReWire India collects e-waste in Mumbai, Delhi, Chennai and Noida, turns the parts into STEM kits, and teaches robotics, maths and physics to kids at NGOs.">
+<meta property="og:title" content="ReWire India">
+<meta property="og:description" content="We turn old electronics into STEM kits, then teach kids how to use them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nipunsaha2011.github.io/rewire-india/">
+<meta property="og:image" content="https://nipunsaha2011.github.io/rewire-india/images/teaching-maths-platform.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('rewire-lights');if(t)document.documentElement.dataset.lights=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="#home" aria-label="ReWire India, home">
+    <img src="images/logo.png" width="462" height="589" alt="">
+    <span>ReWire<span class="logo-india">India</span></span>
+  </a>
+  <nav id="nav" aria-label="Main">
+    <a href="#work">What we do</a>
+    <a href="#about">About</a>
+    <a href="#play">Play</a>
+    <a href="#photos" data-gallery-link hidden>Photos</a>
+    <a href="#join">Get involved</a>
+  </nav>
+  <button class="lights" type="button" aria-pressed="false"><span class="lights-knob" aria-hidden="true"></span><span class="lights-text">Lights on</span></button>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<main id="main">
+
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <h1>We turn old electronics into STEM kits.</h1>
+    <p>ReWire India collects e-waste, builds kits from the parts, and teaches kids at NGOs how to use them.</p>
+    <div class="actions">
+      <a class="btn" href="#join">Give your e-waste</a>
+      <a class="btn btn-line" href="#play">Play the wiring game</a>
+    </div>
+  </div>
+  <div class="bench">
+    <div class="bench-stage">
+      <canvas id="laptop" role="img" aria-label="A 3D laptop that comes apart into eight parts. Use the buttons below to look at each part."></canvas>
+      <p class="bench-hint">Drag to turn it. Tap a part.</p>
+    </div>
+    <label class="pull"><span>Take it apart</span><input id="explode" type="range" min="0" max="100" value="0"></label>
+    <div class="parts" id="parts" role="group" aria-label="Laptop parts"></div>
+    <div class="part-card" id="part-card" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="count" id="numbers">
+  <h2>What we've done so far</h2>
+  <div class="count-grid" id="count-grid"></div>
+</section>
+
+<section class="work" id="work">
+  <h2>How a dead charger ends up in a classroom</h2>
+  <svg class="wire" id="wire" aria-hidden="true"><path class="wire-off"/><path class="wire-on"/></svg>
+  <ol class="steps">
+    <li class="step">
+      <figure><button class="photo" data-full="images/laptop-donation-redacted.jpg"><img src="images/laptop-donation-redacted.jpg" width="567" height="630" alt="Nipun and a donor holding an old black laptop between them. The donor's face is covered."></button><figcaption>Collecting an old laptop in person. We've hidden the donor's face for her privacy.</figcaption></figure>
+      <div class="step-text"><i class="pin"></i><h3>We collect it</h3><p>People have dead laptops, chargers and phones sitting in drawers. We collect them from homes, offices and institutions.</p></div>
+    </li>
+    <li class="step">
+      <figure><button class="photo" data-full="images/nipun-ewaste-box.jpg"><img src="images/nipun-ewaste-box.jpg" width="900" height="1350" loading="lazy" alt="Nipun sitting on the floor with his thumb up, next to an open box full of cables, chargers and switches."></button><figcaption>Nipun with one box of cables, chargers and switches.</figcaption></figure>
+      <div class="step-text"><i class="pin"></i><h3>We sort it</h3><p>Devices that still work go to NGOs that can use them. The rest gets taken apart for its pieces.</p></div>
+    </li>
+    <li class="step">
+      <figure class="kit" id="kit"></figure>
+      <div class="step-text"><i class="pin"></i><h3>We build kits</h3><p>Useful parts go into STEM kits for kids at NGOs. Tap the parts in the box to switch them on.</p></div>
+    </li>
+    <li class="step">
+      <figure><button class="photo" data-full="images/teaching-maths-platform.jpg"><img src="images/teaching-maths-platform.jpg" width="1280" height="853" loading="lazy" alt="Nipun leaning over to show a student a geometry lesson on a laptop. The student is seen from behind."></button><figcaption>Working through a geometry lesson on a maths platform.</figcaption></figure>
+      <div class="step-text"><i class="pin"></i><h3>We teach</h3><p>Our volunteers run robotics workshops and teach subjects like maths and physics, so the kits don't just sit on a shelf.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="about" id="about">
+  <figure class="founder"><img src="images/founder.jpg" width="800" height="1000" loading="lazy" alt="Nipun Saha"></figure>
+  <div class="about-text">
+    <h2>Nipun Saha started ReWire</h2>
+    <p>He's an IBDP student at Dhirubhai Ambani International School in Mumbai.</p>
+    <blockquote>“On a mission to save the environment by giving e-waste a second life and empowering the next generation with technology.”</blockquote>
+    <p>India generated almost 14 lakh tonnes of e-waste in 2024-25, according to the <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2155124" target="_blank" rel="noopener">environment ministry</a>. We collect what we can, pass on the devices that still work, and build kits from the rest.</p>
+  </div>
+</section>
+
+<section class="gallery" id="photos" hidden>
+  <h2>Teaching at Aseema</h2>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<section class="voice" id="voice" hidden></section>
+
+<section class="play" id="play">
+  <div class="play-head">
+    <h2>Try some wiring yourself</h2>
+    <div class="tabs" role="tablist" aria-label="Activities">
+      <button role="tab" id="tab-game" aria-controls="panel-game" aria-selected="true">Wiring game</button>
+      <button role="tab" id="tab-led" aria-controls="panel-led" aria-selected="false" tabindex="-1">LED lab</button>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-game" aria-labelledby="tab-game">
+    <div class="panel-side">
+      <h3 id="level-title">Level 1</h3>
+      <p>Tap a tile to turn it. Connect every tile to the battery so all the lights come on.</p>
+      <p class="score" id="score" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn" id="next" type="button" hidden>Next level</button>
+        <button class="btn btn-line" id="hint" type="button">Fix one tile</button>
+        <button class="btn btn-line" id="reset" type="button">New board</button>
+      </div>
+      <p class="small">Real circuits need a full loop back to the battery. Picture each line here as two wires side by side, one going out and one coming back.</p>
+    </div>
+    <div class="board" id="board" role="group" aria-label="Wiring game board"></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-led" aria-labelledby="tab-led" hidden>
+    <div class="panel-side">
+      <h3>Light it without burning it</h3>
+      <p>An LED needs a resistor to keep the current low. Too much resistance and it's dim. Too little and it burns out.</p>
+      <fieldset><legend>Battery</legend><div class="chips" id="volts"></div></fieldset>
+      <fieldset><legend>LED colour</legend><div class="chips" id="ledcol"></div></fieldset>
+      <label class="res"><span>Resistor <output id="ohms"></output></span><input type="range" id="ohm" min="0" max="100" value="82"></label>
+      <button class="btn" id="newled" type="button" hidden>Fit a new LED</button>
+    </div>
+    <div class="lab">
+      <div id="lab-svg"></div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="cities" id="cities">
+  <div class="cities-copy">
+    <h2>We work in four cities</h2>
+    <p>Tap a city to see how far it is from the others.</p>
+    <div class="chips" id="city-chips"></div>
+    <div class="city-card" id="city-card" aria-live="polite"></div>
+  </div>
+  <div class="map" id="map"></div>
+</section>
+
+<section class="join" id="join">
+  <div>
+    <h2>Get involved</h2>
+    <div class="chips" id="modes" role="group" aria-label="What do you want to do?"></div>
+    <form id="form" novalidate>
+      <fieldset id="drawer"><legend>What's in your drawer?</legend><div class="drawer" id="drawer-items"></div></fieldset>
+      <label id="item-other-row" hidden>What is the other item?<input id="f-item-other" maxlength="120" placeholder="For example, an old router"></label>
+      <p class="warn" id="battery-warn" hidden><strong>Check the battery first.</strong> If it's swollen, hot or leaking, don't open it, charge it or post it. Keep it away from anything that burns and take it to a battery recycler.</p>
+      <div class="row">
+        <label>Your name<input id="f-name" autocomplete="name" required></label>
+        <label>Email<input id="f-email" type="email" autocomplete="email" required></label>
+        <label>Phone (optional)<input id="f-phone" type="tel" autocomplete="tel"></label>
+        <label>City<select id="f-city"></select></label>
+        <label id="city-other-row" hidden>Which city?<input id="f-city-other" maxlength="60"></label>
+      </div>
+      <label id="interest-row" hidden>What would you like to help with?<select id="f-interest"><option value="collection">E-waste collection</option><option value="workshops">STEM workshops</option><option value="outreach">Outreach and marketing</option><option value="other">Something else</option></select></label>
+      <label id="interest-other-row" hidden>Tell us what you have in mind<input id="f-interest-other" maxlength="120" placeholder="For example, photography at workshops"></label>
+      <label id="note-label">Anything else?<textarea id="f-note" rows="3"></textarea></label>
+    </form>
+  </div>
+  <div class="slip">
+    <h3>Your message</h3>
+    <pre id="preview"></pre>
+    <div class="actions">
+      <button class="btn" id="send" type="button">Send message</button>
+      <button class="btn btn-line" id="copy" type="button">Copy message</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <div class="contact" id="contact-lines"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="foot-name">ReWire India</p>
+  <p>Recycle e-waste. Reuse hope.</p>
+  <p id="foot-links"></p>
+</footer>
+
+<dialog id="lightbox"><button type="button" class="btn" id="lb-close">Close</button><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
+
+<script src="js/content.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/main.js"></script>
+<script src="js/circuit.js"></script>
+<script src="vendor/three.min.js" defer></script>
+<script src="js/laptop.js" defer></script>
+</body>
+</html>
